@@ -12,6 +12,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "notices.json"
 CONFIG = ROOT / "sources.json"
+REGISTRY = ROOT / "local_levels.json"
+PROVINCES = {"कोशी प्रदेश":137,"मधेश प्रदेश":136,"बागमती प्रदेश":119,"गण्डकी प्रदेश":85,"लुम्बिनी प्रदेश":109,"कर्णाली प्रदेश":79,"सुदूरपश्चिम प्रदेश":88}
 UA = "VacancyNoticeBot/1.0 (+https://github.com/harryport11/vacancynotice)"
 LOCAL = "स्थानीय तह"
 FED = "संघीय निकाय"
@@ -19,7 +21,7 @@ PROV = "प्रदेश लोक सेवा"
 PUBLIC = "सार्वजनिक संस्थान"
 NOW = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 TEXT = re.compile(r"\s+")
-POS = re.compile(r"पद\s*पूर्ति|पदपूर्ती|रिक्त\s*पद|दरखास्त\s*(?:आह्वान|आव्हान|आव्‍हान|माग|दिने)|आवेदन\s*(?:आह्वान|आव्हान|माग)|करार\s*(?:सेवा|नियुक्ति|पद|कर्मचारी)|सेवा\s*करार|कर्मचारी\s*(?:आवश्यक|माग|भर्ना)|शिक्षक\s*(?:आवश्यक|माग|भर्ना)|नयाँ\s*भर्ना|खुला.{0,45}(?:विज्ञापन|प्रतियोगिता)|(?:परीक्षा|पद).{0,30}(?:विज्ञापन|बिज्ञापन)|(?:विज्ञापन|बिज्ञापन).{0,30}(?:पद|खुला)|\bvacanc(?:y|ies)\b|\bjob\s*(?:opening|vacancy|advertisement|notice)|\brecruitment\s*(?:notice|advertisement)|\bcall\s+for\s+applications\b|\bcareer\s+opportunities\b", re.I)
+POS = re.compile(r"पद\s*प[ूु]र्त[िी]|पद\s*पूर्ती|रिक्त\s*पद|दरखास्त\s*(?:आह्वान|आव्हान|आव्‍हान|माग|दिने)|आवेदन\s*(?:आह्वान|आव्हान|माग)|करार(?:मा|को|बाट)?\s*(?:सेवा|नियुक्ति|पद|कर्मचारी|भर्ना|नियुक्त|लिने)|(?:सेवा|पद).{0,24}करारमा|जनशक्ति\s*(?:माग|आवश्यक)|(?:विज्ञापन|बिज्ञापन)\s*(?:आह्वान|आव्हान)|सेवा\s*करार|कर्मचारी\s*(?:आवश्यक|माग|भर्ना)|शिक्षक\s*(?:आवश्यक|माग|भर्ना)|नयाँ\s*भर्ना|खुला.{0,45}(?:विज्ञापन|प्रतियोगिता)|(?:परीक्षा|पद).{0,30}(?:विज्ञापन|बिज्ञापन)|(?:विज्ञापन|बिज्ञापन).{0,30}(?:पद|खुला)|\bvacanc(?:y|ies)\b|\bjob\s*(?:opening|vacancy|advertisement|notice)|\brecruitment\s*(?:notice|advertisement)|\bcall\s+for\s+applications\b|\bcareer\s+opportunities\b", re.I)
 NEG = re.compile(r"नतिजा|सिफारिस|स्वीकृत\s*नामावली|अन्तर्वार्ता|अन्तरवार्ता|परीक्षा\s*(?:केन्द्र|भवन|कार्यक्रम|तालिका)|परीक्षाफल|पाठ्यक्रम|बढुवा|बोलपत्र|टेन्डर|ठेक्का|खरिद\s*सम्बन्धी|छनौट\s*सूची|लिखित\s*परीक्षाको\s*नतिजा|मेरिट\s*लिस्ट|shortlist|result|syllabus|interview|exam\s*(?:schedule|center)|tender|procurement|promotion|admit\s*card", re.I)
 NAV = re.compile(r"^\s*(?:सूचना(?:हरू|हरु)?|सूचना तथा समाचार|विज्ञापन(?:हरू|हरु)?|पदपूर्ति(?: सूचना)?|vacanc(?:y|ies)(?: notice[s]?)?|career[s]?|notices?(?: and news)?|advertisements?|recruitment|see more|read more|view all|विस्तृत|थप हेर्नुहोस्|download|pdf|click here|यहाँ क्लिक गर्नुहोस्)\s*$", re.I)
 SECTION = re.compile(r"vacanc|advertise|notice|career|recruit|job|suchana|सूचना|विज्ञापन|बिज्ञापन|भर्ना|पदपूर्ति|दरखास्त|समाचार", re.I)
@@ -129,25 +131,28 @@ def discover_local():
         return out
     soup,final=fetch(directory);out=parse(soup,final)
     if len(out)<700:
-        for i in range(1,51):
+        for i in range(1,52):
             try:
                 soup,final=fetch("https://mofaga.gov.np/local-contact?page="+str(i))
                 out.update(parse(soup,final))
-            except Exception as e:print("directory page",i,type(e).__name__,file=sys.stderr)
+            except Exception as e:
+                print("directory page",i,type(e).__name__,file=sys.stderr)
+                break
     if not out:raise RuntimeError("No local-level URLs found")
     return list(out.values())
-def discover_directory(url):
+def discover_directory(url, province=None, domain=None):
     soup,final=fetch(url);out={}
     for a in soup.select("a[href]"):
         u=canonical(urljoin(final,a["href"])); name=clean(a.get_text(" ",strip=True));p=urlsplit(u)
         if allowed(u) and host(u)!=host(url) and len(name)>4 and not NAV.fullmatch(name):
+            if domain and (not (host(u)==domain or host(u).endswith("."+domain)) or not re.search(r"मन्त्रालय|निर्देशनालय|आयोग|प्रतिष्ठान|ministry|directorate|commission|academy",name,re.I)):continue
             root=urlunsplit((p.scheme,p.netloc,"/","",""))
-            if root not in out:out[root]=source(name,root,FED)
-    return list(out.values())
+            if root not in out:out[root]=source(name,root,"प्रदेश" if province else FED,province or "राष्ट्रिय")
+    return list(out.values())[:40] if domain else list(out.values())
 def crawl(s):
     seen=set(); all_notices={}; out=dict(s); errors=[]; queue=[s["url"]]; good=0
-    # Homepage + up to 3 relevant public listings, per origin per run.
-    while queue and len(seen)<4:
+    # Homepage + up to 5 relevant public listings, per origin per run.
+    while queue and len(seen)<6:
         u=queue.pop(0)
         if u in seen:continue
         seen.add(u)
@@ -158,46 +163,103 @@ def crawl(s):
             queue.extend(x for x in sections if x not in seen and x not in queue)
         except Exception as e:
             errors.append(str(e)[:160])
-            if isinstance(e,PermissionError):break
-    out["last_checked"]=NOW;out["status"]="ok" if good else ("blocked" if errors and "robots.txt disallows" in errors[0] else "error")
+            if isinstance(e,PermissionError) and not good:break
+    out["last_checked"]=NOW;out["status"]="ok" if good else ("blocked" if errors and any(x in errors[0] for x in ("robots.txt disallows","HTTP 401","HTTP 403","HTTP 429")) else "error")
     out["found"]=len(all_notices)
     if errors:out["error"]="; ".join(errors)[:300]
     else:out.pop("error",None)
     return out,list(all_notices.values())
 
+def registry_sources():
+    rows=json.loads(REGISTRY.read_text(encoding="utf-8"))["local_levels"]
+    counts={p:sum(r["province"]==p for r in rows) for p in PROVINCES}
+    if len(rows)!=753 or counts!=PROVINCES or len({r["key"] for r in rows})!=753 or len({host(r["url"]) for r in rows})!=753 or any(not allowed(r["url"]) for r in rows):
+        raise ValueError("Local registry must contain all 753 distinct local levels across seven provinces")
+    return [dict(source(r["name"],r["url"],LOCAL,r["province"],r["district"]),registry_key=r["key"],local_type=r["type"],slot=i%4) for i,r in enumerate(rows)]
+
+def merge_source(current, fresh):
+    # Registry identity and metadata are authoritative; retain previous check history.
+    history={k:v for k,v in current.items() if k in {"status","last_checked","found","error"}}
+    if current.get("url") and host(current["url"])!=host(fresh["url"]):
+        history={}
+    return {**fresh,**history}
+
 def main():
-    old=json.loads(DATA.read_text()) if DATA.exists() else {"notices":[],"sources":[]}
-    config=json.loads(CONFIG.read_text())
-    sources={s["id"]:s for s in old.get("sources",[])}
-    for item in config["sources"]:
-        s=source(*item);sources[s["id"]]={**s,**sources.get(s["id"],{})}
-    try:
-        local=discover_local()
-        for s in local:sources[s["id"]]={**s,**sources.get(s["id"],{})}
-        directory_status=f"मन्त्रालयको सूचीबाट {len(local)} स्थानीय तहको वेबसाइट पहिचान"
-    except Exception as e:directory_status="स्थानीय तह सूची जाँच असफल; पुराना स्रोत यथावत";print(str(e),file=sys.stderr)
-    for url in config.get("directories",[]):
+    old=json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"notices":[],"sources":[]}
+    config=json.loads(CONFIG.read_text(encoding="utf-8"))
+    prior={s["id"]:s for s in old.get("sources",[])}
+    previous_by_key={s.get("registry_key"):s for s in prior.values() if s.get("registry_key")}
+    registry_only="--registry-only" in sys.argv
+    locals_=registry_sources()
+    # Maintain known registry-key identity if a verified URL was updated on a preceding run.
+    for s in locals_:
+        previous=previous_by_key.get(s["registry_key"],{})
+        if previous.get("directory_verified") and allowed(previous.get("url","")):
+            s["url"]=previous["url"];s["id"]=previous["id"];s["directory_verified"]=True
+
+    directory_status="७५३/७५३ स्थानीय तह · ७/७ प्रदेश · स्थायी सूची"
+    if not registry_only:
         try:
-            for s in discover_directory(url):sources.setdefault(s["id"],s)
-        except Exception as e:print("directory",url,type(e).__name__,file=sys.stderr)
+            official=discover_local()
+            # Only use unambiguous municipality+district matches; never shrink the bundled list.
+            def key(x):
+                return (re.sub(r"\s+","",clean(x.get("name"))),re.sub(r"\s+","",clean(x.get("district"))))
+            matches={}
+            for x in official:matches.setdefault(key(x),[]).append(x)
+            existing_hosts={host(s["url"]) for s in locals_}
+            refreshed=0
+            for s in locals_:
+                possible=matches.get(key(s),[])
+                if len(possible)!=1:continue
+                x=possible[0]
+                h=host(x["url"])
+                if h==host(s["url"]) or h not in existing_hosts:
+                    existing_hosts.discard(host(s["url"]))
+                    existing_hosts.add(h)
+                    s["url"]=x["url"]
+                    s["directory_verified"]=True
+                    refreshed+=1
+            directory_status+=f" · मन्त्रालय सूचीसँग {refreshed} मिलान"
+        except Exception as e:
+            directory_status+=" · मन्त्रालय सूची बन्द/अनुपलब्ध, स्थायी सूची प्रयोग"
+            print("local directory",str(e),file=sys.stderr)
+    # Replace old local entries with the exact registry. Preserve all non-local sources.
+    sources={k:v for k,v in prior.items() if v["category"]!=LOCAL}
+    for item in config["sources"]:
+        s=source(*item);sources[s["id"]]=merge_source(prior.get(s["id"],{}),s)
+    for s in locals_:
+        previous=previous_by_key.get(s["registry_key"],prior.get(s["id"],{}))
+        sources[s["id"]]=merge_source(previous,s)
+    if not registry_only:
+        for url in config.get("directories",[]):
+            try:
+                for s in discover_directory(url):sources.setdefault(s["id"],s)
+            except Exception as e:print("directory",url,type(e).__name__,file=sys.stderr)
+        for province,url,domain in config.get("province_directories",[]):
+            try:
+                for s in discover_directory(url,province,domain):
+                    if s["id"] not in sources or sources[s["id"]].get("category")==FED:
+                        sources[s["id"]]=merge_source(sources.get(s["id"],{}),s)
+            except Exception as e:print("province directory",url,type(e).__name__,file=sys.stderr)
     notices={n["id"]:n for n in old.get("notices",[])}
-    # Each local source is assigned to one of four six-hour slots; all are targeted daily.
-    slot=int(dt.datetime.now(dt.timezone.utc).hour//6)
-    targets=[s for s in sources.values() if s["category"]!=LOCAL or int(s["id"],16)%4==slot or not s.get("last_checked")]
-    if "--all" in sys.argv:targets=list(sources.values())
-    with cf.ThreadPoolExecutor(max_workers=12) as pool:
-        futures={pool.submit(crawl,s):s for s in targets}
-        for future in cf.as_completed(futures):
-            s=futures[future]
-            try:updated,items=future.result()
-            except Exception as e:updated={**s,"last_checked":NOW,"status":"error","error":str(e)[:180]};items=[]
-            sources[s["id"]]=updated
-            for n in items:
-                existing=notices.get(n["id"])
-                if existing:n["first_seen"]=existing["first_seen"]
-                notices[n["id"]]=n
-            print(updated["status"],s["name"],len(items),flush=True)
-    result={"updated_at":NOW,"directory_status":directory_status,"notices":sorted(notices.values(),key=lambda n:n["first_seen"],reverse=True),"sources":sorted(sources.values(),key=lambda s:(s["category"],s["name"]))}
+    if not registry_only:
+        # Four balanced six-hour batches: every local level is targeted at least once per day.
+        slot=dt.datetime.now(dt.timezone.utc).hour//6
+        targets=[s for s in sources.values() if s["category"]!=LOCAL or s.get("slot")==slot or "--all" in sys.argv]
+        # Persist a registry even when individual sites time out or reject the request.
+        with cf.ThreadPoolExecutor(max_workers=24) as pool:
+            futures={pool.submit(crawl,s):s for s in targets}
+            for future in cf.as_completed(futures):
+                s=futures[future]
+                try:updated,items=future.result()
+                except Exception as e:updated={**s,"last_checked":NOW,"status":"error","error":str(e)[:180]};items=[]
+                sources[s["id"]]=updated
+                for n in items:
+                    existing=notices.get(n["id"])
+                    if existing:n["first_seen"]=existing["first_seen"]
+                    notices[n["id"]]=n
+                print(updated["status"],s["name"],len(items),flush=True)
+    result={**old,"updated_at":old.get("updated_at") if registry_only else NOW,"registry_updated_at":NOW,"directory_status":directory_status,"notices":sorted(notices.values(),key=lambda n:n["first_seen"],reverse=True),"sources":sorted(sources.values(),key=lambda s:(s["category"],s["name"]))}
     tmp=DATA.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(DATA)
     print(f"Collected {len(notices)} notices across {len(sources)} registered sources")
 if __name__=="__main__":main()
