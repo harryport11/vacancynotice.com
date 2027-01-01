@@ -140,10 +140,114 @@ def discover_local():
                 break
     if not out:raise RuntimeError("No local-level URLs found")
     return list(out.values())
+# Website names confirmed from official directories and source websites:
+# https://daokavrepalanchok.moha.gov.np/page/upaya-ga-l-kahara
+# https://moial.bagamati.gov.np/pages/ministry-address/
+# https://infobank.bagamati.gov.np/ ; historical ministries retain their old-source labels.
+# https://apf.gov.np/ ; https://www.nrb.org.np/
+AGENCY_NAMES = {
+    "mocat.bagamati.gov.np": "संस्कृति तथा पर्यटन मन्त्रालय, बागमती प्रदेश",
+    "moeap.bagamati.gov.np": "आर्थिक मामिला तथा योजना मन्त्रालय, बागमती प्रदेश",
+    "moial.bagamati.gov.np": "आन्तरिक मामिला, कानून तथा सहकारी मन्त्रालय, बागमती प्रदेश",
+    "mosd.bagamati.gov.np": "स्वास्थ्य तथा सामाजिक विकास मन्त्रालय (सामाजिक क्षेत्र), बागमती प्रदेश",
+    "mowsei.bagamati.gov.np": "खानेपानी, ऊर्जा तथा सिँचाइ मन्त्रालय, बागमती प्रदेश",
+    "ocs.bagamati.gov.np": "प्रदेश प्रमुखको कार्यालय, बागमती प्रदेश",
+    "pradeshsabha.bagamati.gov.np": "प्रदेश सभा सचिवालय, बागमती प्रदेश",
+    "mofe.bagamati.gov.np": "कृषि, पशुपन्छी, वन तथा वातावरण मन्त्रालय (वन क्षेत्र), बागमती प्रदेश",
+    "moh.bagamati.gov.np": "स्वास्थ्य तथा सामाजिक विकास मन्त्रालय (स्वास्थ्य क्षेत्र), बागमती प्रदेश",
+    "moics.bagamati.gov.np": "उद्योग, वाणिज्य तथा आपूर्ति मन्त्रालय, बागमती प्रदेश",
+    "molet.bagamati.gov.np": "श्रम, रोजगार तथा यातायात मन्त्रालय, बागमती प्रदेश",
+    "molmac.bagamati.gov.np": "कृषि तथा पशुपन्छी विकास मन्त्रालय, बागमती प्रदेश",
+    "molmcpa.bagamati.gov.np": "भूमि व्यवस्था, सहकारी तथा गरिबी निवारण मन्त्रालय, बागमती प्रदेश",
+    "moyas.bagamati.gov.np": "युवा तथा खेलकुद मन्त्रालय, बागमती प्रदेश",
+    "aicc.gov.np": "कृषि सूचना तथा सञ्चार केन्द्र (पुरानो स्रोत)",
+    "cadp.gov.np": "व्यावसायिक कृषि विकास आयोजना (पुरानो स्रोत)",
+    "moac.gov.np": "कृषि तथा सहकारी मन्त्रालय (पुरानो स्रोत)",
+    "mocs.gov.np": "वाणिज्य तथा आपूर्ति मन्त्रालय (पुरानो स्रोत)",
+    "mod.gov.np": "रक्षा मन्त्रालय",
+    "moe.gov.np": "शिक्षा तथा खेलकुद मन्त्रालय (पुरानो स्रोत)",
+    "mofa.gov.np": "परराष्ट्र मन्त्रालय",
+    "mofald.gov.np": "संघीय मामिला तथा स्थानीय विकास मन्त्रालय (पुरानो स्रोत)",
+    "mofsc.gov.np": "वन तथा भू-संरक्षण मन्त्रालय (पुरानो स्रोत)",
+    "moga.gov.np": "सामान्य प्रशासन मन्त्रालय (पुरानो स्रोत)",
+    "moh.gov.np": "स्वास्थ्य तथा जनसंख्या मन्त्रालय (पुरानो स्रोत)",
+    "moic.gov.np": "सूचना तथा सञ्चार मन्त्रालय (पुरानो वेबसाइट)",
+    "moir.gov.np": "सिँचाइ मन्त्रालय (पुरानो स्रोत)",
+    "molrm.gov.np": "भूमिसुधार तथा व्यवस्थापन मन्त्रालय (पुरानो स्रोत)",
+    "moppw.gov.np": "भौतिक योजना तथा निर्माण मन्त्रालय (पुरानो स्रोत)",
+    "mowcsw.gov.np": "महिला, बालबालिका तथा समाज कल्याण मन्त्रालय (पुरानो स्रोत)",
+    "nepal.gov.np": "नेपाल सरकार पोर्टल",
+    "npc.gov.np": "राष्ट्रिय योजना आयोग",
+    "opmcm.gov.np": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+    "peace.gov.np": "शान्ति तथा पुनर्निर्माण मन्त्रालय (पुरानो स्रोत)",
+    "apf.gov.np": "सशस्त्र प्रहरी बल, नेपाल",
+    "bharna.apf.gov.np": "सशस्त्र प्रहरी बल, नेपाल",
+    "nrb.org.np": "नेपाल राष्ट्र बैंक",
+    "jobs.nrb.org.np": "नेपाल राष्ट्र बैंक"
+}
+AGENCY_GROUPS = {
+    "apf.gov.np": "apf",
+    "bharna.apf.gov.np": "apf",
+    "nrb.org.np": "nrb",
+    "jobs.nrb.org.np": "nrb"
+}
+URL_LABEL = re.compile(r"^(?:(?:https?://|www\.)\S+|[a-z0-9.-]+\.(?:gov|org|net|com|edu|mil)\.np(?:/\S*)?)$",re.I)
+ORG_LABEL = re.compile(r"मन्त्रालय|आयोग|कार्यालय|विभाग|निर्देशनालय|संस्थान|केन्द्र|प्रतिष्ठान|परिषद्?|प्राधिकरण|बोर्ड|आयोजना|प्रहरी|सेना|बैंक|सरकार|सचिवालय|ministry|commission|office|department|directorate|authority|board|centre|center|project|bank|police|army",re.I)
+
+def url_label(name):
+    return bool(URL_LABEL.fullmatch(clean(name)))
+
+def directory_label(anchor,url):
+    # Prefer a curated name; otherwise read an unambiguous adjacent office name
+    # from the directory's row or a name immediately preceding a URL-only paragraph.
+    h=host(url)
+    if h in AGENCY_NAMES:return AGENCY_NAMES[h]
+    name=clean(anchor.get_text(" ",strip=True))
+    if not url_label(name):return name
+    def usable(v):
+        return 5<=len(v)<=180 and not url_label(v) and not NAV.fullmatch(v) and bool(ORG_LABEL.search(v))
+    row=anchor.find_parent("tr")
+    if row:
+        candidates={clean(td.get_text(" ",strip=True)) for td in row.find_all("td",recursive=False)}
+        candidates={v for v in candidates if usable(v)}
+        if len(candidates)==1:return next(iter(candidates))
+    block=anchor.find_parent(["p","li"])
+    if block and clean(block.get_text(" ",strip=True))==name:
+        previous=block.find_previous_sibling()
+        if previous and previous.name in {"p","li","h2","h3","h4","h5","strong"} and not previous.select_one("a[href]"):
+            candidate=clean(previous.get_text(" ",strip=True))
+            if usable(candidate):return candidate
+    # Keep the source registered for checking; don't claim a name we cannot verify.
+    return name
+
+def apply_agency_labels(sources):
+    for s in sources.values():
+        h=host(s["url"])
+        if s.get("category")==LOCAL:
+            continue
+        if h in AGENCY_NAMES:
+            s["name"]=AGENCY_NAMES[h]
+            s["name_verified"]=True
+            if h.endswith(".bagamati.gov.np"):
+                s["category"]="प्रदेश";s["province"]="बागमती प्रदेश"
+            if h in {"apf.gov.np","bharna.apf.gov.np"}:
+                s["category"]="सुरक्षा निकाय";s["province"]="राष्ट्रिय"
+        elif url_label(s.get("name","")) or not clean(s.get("name","")):
+            s["name_verified"]=False
+        if h in AGENCY_GROUPS:s["agency_group"]=AGENCY_GROUPS[h]
+
+def reconcile_notice_labels(notices,sources):
+    for n in notices.values():
+        s=sources.get(n.get("source_id"))
+        if s and s.get("category")!=LOCAL and s.get("name_verified") is True:
+            n["organization"]=s["name"]
+            n["category"]=s["category"]
+            n["province"]=s["province"]
+
 def discover_directory(url, province=None, domain=None):
     soup,final=fetch(url);out={}
     for a in soup.select("a[href]"):
-        u=canonical(urljoin(final,a["href"])); name=clean(a.get_text(" ",strip=True));p=urlsplit(u)
+        u=canonical(urljoin(final,a["href"])); name=directory_label(a,u);p=urlsplit(u)
         if allowed(u) and host(u)!=host(url) and len(name)>4 and not NAV.fullmatch(name):
             if domain and (not (host(u)==domain or host(u).endswith("."+domain)) or not re.search(r"मन्त्रालय|निर्देशनालय|आयोग|प्रतिष्ठान|ministry|directorate|commission|academy",name,re.I)):continue
             root=urlunsplit((p.scheme,p.netloc,"/","",""))
@@ -241,6 +345,7 @@ def main():
                     if s["id"] not in sources or sources[s["id"]].get("category")==FED:
                         sources[s["id"]]=merge_source(sources.get(s["id"],{}),s)
             except Exception as e:print("province directory",url,type(e).__name__,file=sys.stderr)
+    apply_agency_labels(sources)
     notices={n["id"]:n for n in old.get("notices",[])}
     if not registry_only:
         # Four balanced six-hour batches: every local level is targeted at least once per day.
@@ -259,6 +364,7 @@ def main():
                     if existing:n["first_seen"]=existing["first_seen"]
                     notices[n["id"]]=n
                 print(updated["status"],s["name"],len(items),flush=True)
+    reconcile_notice_labels(notices,sources)
     result={**old,"updated_at":old.get("updated_at") if registry_only else NOW,"registry_updated_at":NOW,"directory_status":directory_status,"notices":sorted(notices.values(),key=lambda n:n["first_seen"],reverse=True),"sources":sorted(sources.values(),key=lambda s:(s["category"],s["name"]))}
     tmp=DATA.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8");tmp.replace(DATA)
     print(f"Collected {len(notices)} notices across {len(sources)} registered sources")

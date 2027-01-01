@@ -126,18 +126,21 @@ function groupRecord(record){
   }
   return {...record,sourceCategory:record.category,category,province,district:category==='स्थानीय तह'?canonicalDistrict(record.district):record.district};
 }
-const recordKey=r=>String(r.source_id||r.id||[r.category,r.province,r.district,r.name||r.organization].join('|'));
+const urlLabel=v=>/^(?:(?:https?:\/\/|www\.)\S+|[a-z0-9.-]+\.(?:gov|org|net|com|edu|mil)\.np(?:\/\S*)?)$/i.test(String(v||'').trim());
+const validAgencyName=v=>Boolean(String(v||'').trim())&&!urlLabel(v)&&v!=='नाम पुष्टि हुन बाँकी';
+const displayAgencyName=v=>validAgencyName(v)?v:'नाम पुष्टि हुन बाँकी';
+const recordKey=r=>r.agency_group?'agency:'+r.agency_group:String(r.source_id||r.id||[r.category,r.province,r.district,r.name||r.organization].join('|'));
 function normalizeData(d){
-  const sources=(d.sources||[]).map(r=>{const s=groupRecord(r);return {...s,agencyKey:recordKey(s)}}), byId=new Map(sources.map(s=>[s.id,s]));
-  const notices=(d.notices||[]).map(r=>{const n=groupRecord(r),s=byId.get(r.source_id);return s?{...n,category:s.category,province:s.province,district:s.district||n.district,organization:s.name||n.organization,agencyKey:s.agencyKey}:{...n,agencyKey:String(r.source_id||[n.category,n.province,n.district,n.organization].join('|'))}});
+  const sources=(d.sources||[]).map(r=>{const s=groupRecord(r);return {...s,name:displayAgencyName(s.name),agencyKey:recordKey(s)}}), byId=new Map(sources.map(s=>[s.id,s]));
+  const notices=(d.notices||[]).map(r=>{const n=groupRecord(r),s=byId.get(r.source_id);return s?{...n,category:s.category,province:s.province,district:s.district||n.district,organization:displayAgencyName(s.name||n.organization),agencyKey:s.agencyKey}:{...n,organization:displayAgencyName(n.organization),agencyKey:String(r.source_id||[n.category,n.province,n.district,n.organization].join('|'))}});
   return {...d,sources,notices};
 }
 const matchesScope=(r,c,p,dist='')=>(!c||r.category===c)&&(!p||r.province===p)&&(!dist||r.district===dist);
 function districtOptions(d,p){return [...new Set((d.sources||[]).filter(s=>s.category==='स्थानीय तह'&&s.province===p&&s.district).map(s=>s.district))].sort((a,b)=>a.localeCompare(b,'ne'))}
 function agencyOptions(d,c,p,dist=''){
   const entries=new Map();
-  for(const s of d.sources||[])if(matchesScope(s,c,p,dist)&&s.name)entries.set(s.agencyKey,{key:s.agencyKey,name:s.name,district:s.district,province:s.province});
-  for(const n of d.notices||[])if(n.category!=='स्थानीय तह'&&matchesScope(n,c,p,dist)&&n.organization&&!entries.has(n.agencyKey))entries.set(n.agencyKey,{key:n.agencyKey,name:n.organization,district:n.district,province:n.province});
+  for(const s of d.sources||[])if(matchesScope(s,c,p,dist)&&s.name_verified!==false&&validAgencyName(s.name))entries.set(s.agencyKey,{key:s.agencyKey,name:s.name,district:s.district,province:s.province});
+  for(const n of d.notices||[])if(n.category!=='स्थानीय तह'&&matchesScope(n,c,p,dist)&&validAgencyName(n.organization)&&!entries.has(n.agencyKey))entries.set(n.agencyKey,{key:n.agencyKey,name:n.organization,district:n.district,province:n.province});
   const names=new Map();for(const x of entries.values())names.set(x.name,(names.get(x.name)||0)+1);
   return [...entries.values()].map(x=>({value:x.key,label:names.get(x.name)>1?x.name+' ('+(x.district||x.province||'राष्ट्रिय')+')':x.name})).sort((a,b)=>a.label.localeCompare(b.label,'ne'));
 }
@@ -174,5 +177,5 @@ function renderSources(){let q=normalize($('sourceQuery').value),sources=(data.s
 function switchView(v){view=v;page=1;document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('noticeView').classList.toggle('hidden',v==='sources');$('toolbar').classList.toggle('hidden',v==='sources');$('sourceView').classList.toggle('hidden',v!=='sources');if(v==='sources')renderSources();else render()}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));['query','category','province','district','agency','sort'].forEach(id=>$(id).addEventListener(id==='query'?'input':'change',()=>{if(['category','province','district'].includes(id))refreshFilters();page=1;render()}));$('reset').onclick=()=>{['query','category','province','district','agency'].forEach(x=>$(x).value='');refreshFilters();page=1;render()};$('sourceQuery').oninput=renderSources;
 $('prevPage').onclick=()=>{if(!$('prevPage').disabled)changePage(-1)};$('nextPage').onclick=()=>{if(!$('nextPage').disabled)changePage(1)};
-fetch('./notices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json()}).then(d=>{data=normalizeData(d);stats();refreshFilters();render()}).catch(()=>{$('resultCount').textContent='सूचना लोड गर्न सकिएन।';$('noticeList').append(el('div','डाटा उपलब्ध छैन। कृपया केही समयपछि पृष्ठ पुनः लोड गर्नुहोस्।','empty'))});
+fetch('./notices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json()}).then(d=>{data=normalizeData(d);stats();refreshFilters();if(view==='sources')renderSources();else render()}).catch(()=>{$('resultCount').textContent='सूचना लोड गर्न सकिएन।';$('noticeList').append(el('div','डाटा उपलब्ध छैन। कृपया केही समयपछि पृष्ठ पुनः लोड गर्नुहोस्।','empty'))});
 </script></body></html>
