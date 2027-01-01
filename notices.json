@@ -9444,7 +9444,7 @@
       "id": "7181ada3e4c1cce43a31c87b",
       "title": "New Recruitment Notice",
       "url": "https://bharna.apf.gov.np/documents/notices/adv-2083.09.17.pdf",
-      "organization": "सशस्त्र प्रहरी बल",
+      "organization": "सशस्त्र प्रहरी बल, नेपाल",
       "source_id": "46836d59c7b2cae4",
       "category": "सुरक्षा निकाय",
       "province": "राष्ट्रिय",
@@ -9457,7 +9457,7 @@
       "id": "8c15232c714cc33c59314c72",
       "title": "नयाँ भर्ना सम्बन्धी सूचना",
       "url": "https://bharna.apf.gov.np/documents/notices/adv-2083.09.17.pdf",
-      "organization": "सशस्त्र प्रहरी बल",
+      "organization": "सशस्त्र प्रहरी बल, नेपाल",
       "source_id": "46836d59c7b2cae4",
       "category": "सुरक्षा निकाय",
       "province": "राष्ट्रिय",
@@ -10588,7 +10588,7 @@
       "id": "80b0148159a7c43ee0aefedc",
       "title": "सफ्टवेयर विकास तथा सञ्चालन केन्द्रका लागि विज्ञको दरखास्त आह्वान सम्बन्धी सूचना ।",
       "url": "https://www.opmcm.gov.np/content/605/notice-regarding-the-call-for-applications-of/",
-      "organization": "http://www.opmcm.gov.np",
+      "organization": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
       "source_id": "609579719d58a2bf",
       "category": "संघीय निकाय",
       "province": "राष्ट्रिय",
@@ -10601,7 +10601,7 @@
       "id": "c696c5f07ae7db6cd5132a60",
       "title": "सफ्टवेयर विकास तथा सञ्चालन केन्द्रका लागि विज्ञको दरखास्त आह्वान सम्बन्धी सूचना । ३० असोज, २०८३",
       "url": "https://www.opmcm.gov.np/content/605/notice-regarding-the-call-for-applications-of/",
-      "organization": "http://www.opmcm.gov.np",
+      "organization": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
       "source_id": "609579719d58a2bf",
       "category": "संघीय निकाय",
       "province": "राष्ट्रिय",
@@ -10887,10 +10887,10 @@
       "id": "1e6647d7a7f92015b096acf2",
       "title": "बागमती प्रदेश समस्याग्रस्त सहकारी व्यवस्थापन समितिको रिक्त अध्यक्ष पदमा मनोनयनका लागि आवेदन आह्वानसम्बन्धी सूचना।",
       "url": "https://moial.bagamati.gov.np/content/760/notification-regarding-application-call-for-nomination-for/",
-      "organization": "http://moial.bagamati.gov.np",
+      "organization": "आन्तरिक मामिला, कानून तथा सहकारी मन्त्रालय, बागमती प्रदेश",
       "source_id": "6d4748d53d887ee5",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
       "district": "",
       "published": null,
       "first_seen": "2027-01-01T17:14:30+00:00",
@@ -11038,6 +11038,30 @@
       "found": 0
     },
     {
+      "id": "6d4748d53d887ee5",
+      "name": "आन्तरिक मामिला, कानून तथा सहकारी मन्त्रालय, बागमती प्रदेश",
+      "url": "http://moial.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 1,
+      "name_verified": true
+    },
+    {
+      "id": "95a90ea1d91d6c68",
+      "name": "आर्थिक मामिला तथा योजना मन्त्रालय, बागमती प्रदेश",
+      "url": "http://moeap.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
+    },
+    {
       "id": "bdc0c5c252cd9963",
       "name": "आर्थिक मामिला तथा योजना मन्त्रालय, लुम्बिनी प्रदेश",
       "url": "https://moeap.lumbini.gov.np/",
@@ -11069,6 +11093,19 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0
+    },
+    {
+      "id": "ea7a963419b9459f",
+      "name": "उद्योग, वाणिज्य तथा आपूर्ति मन्त्रालय, बागमती प्रदेश",
+      "url": "https://moics.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
     },
     {
       "id": "67d9748d4c38cad5",
@@ -11106,6 +11143,31 @@
       "error": "404 Client Error: Not Found for url: https://kppc.karnali.gov.np/content/8742/notice-regarding-registration-of-project-proposal/%20%20%20%20%20%20%20%20%20%20%2"
     },
     {
+      "id": "85de91ba1e7e05a7",
+      "name": "कृषि तथा पशुपन्छी विकास मन्त्रालय, बागमती प्रदेश",
+      "url": "https://molmac.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "ad4039c30684fc1e",
+      "name": "कृषि, पशुपन्छी, वन तथा वातावरण मन्त्रालय (वन क्षेत्र), बागमती प्रदेश",
+      "url": "https://mofe.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
+    },
+    {
       "id": "c27abe733d3ee223",
       "name": "कृषि, भूमि व्यवस्था तथा सहकारी मन्त्रालय",
       "url": "http://molmac.gandaki.gov.np/",
@@ -11138,6 +11200,18 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0
+    },
+    {
+      "id": "f3e4be8bbc1c27f1",
+      "name": "खानेपानी, ऊर्जा तथा सिँचाइ मन्त्रालय, बागमती प्रदेश",
+      "url": "http://mowsei.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
     },
     {
       "id": "d8668c99a7cd7946",
@@ -11198,6 +11272,32 @@
       "error": "404 Client Error: Not Found for url: https://pppc.sudurpashchim.gov.np/content/60/a-w-notice-of-call-for-proposals-for-provincial/%20%20%20%20%20%20%20%20%20%20"
     },
     {
+      "id": "54d25ce39e40fb8b",
+      "name": "प्रदेश प्रमुखको कार्यालय, बागमती प्रदेश",
+      "url": "http://ocs.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "404 Client Error: Not Found for url: https://ocs.bagamati.gov.np/sites/ocsnew/files/2025-06/%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A8%E0%A5%A4%E0%A5%A6%E0%A5%A9%E0%A; 404 Client Error: Not Found for url: https://ocs.bagamati.gov.np/sites/ocsnew/files/2025-06/%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A8%E0%A5%A4%",
+      "name_verified": true
+    },
+    {
+      "id": "a5e2ffbc930da164",
+      "name": "प्रदेश सभा सचिवालय, बागमती प्रदेश",
+      "url": "http://pradeshsabha.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
       "id": "7485ffa61ac98ca7",
       "name": "बागमती प्रदेश मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
       "url": "https://ocmcm.bagamati.gov.np/",
@@ -11219,6 +11319,19 @@
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 1,
       "error": "404 Client Error: Not Found for url: https://molmac.sudurpashchim.gov.np/category/notices/; 404 Client Error: Not Found for url: https://molmac.sudurpashchim.gov.np/category/media-center/"
+    },
+    {
+      "id": "d814f0e79de2f66d",
+      "name": "भूमि व्यवस्था, सहकारी तथा गरिबी निवारण मन्त्रालय, बागमती प्रदेश",
+      "url": "https://molmcpa.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
     },
     {
       "id": "9aa442e6f6bcb10d",
@@ -11255,6 +11368,19 @@
       "error": "robots.txt unavailable"
     },
     {
+      "id": "290492cde6c3541d",
+      "name": "युवा तथा खेलकुद मन्त्रालय, बागमती प्रदेश",
+      "url": "https://moyas.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "404 Client Error: Not Found for url: https://moyas.bagamati.gov.np/category/information-center/; 404 Client Error: Not Found for url: https://moyas.bagamati.gov.np/category/notices-releases/s3mopid@gmail.com/",
+      "name_verified": true
+    },
+    {
       "id": "c6f1e40a6e65f169",
       "name": "लुम्बिनी प्रदेश मुख्यमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
       "url": "https://ocmcm.lumbini.gov.np/",
@@ -11286,6 +11412,30 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 1
+    },
+    {
+      "id": "2cd4a25a7b0ee878",
+      "name": "श्रम, रोजगार तथा यातायात मन्त्रालय, बागमती प्रदेश",
+      "url": "https://molet.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
+    },
+    {
+      "id": "d4ffb57a223cffb6",
+      "name": "संस्कृति तथा पर्यटन मन्त्रालय, बागमती प्रदेश",
+      "url": "http://mocat.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
     },
     {
       "id": "d299f3a6f1c30e71",
@@ -11320,6 +11470,31 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0
+    },
+    {
+      "id": "0f2eb7a52ec1b7ca",
+      "name": "स्वास्थ्य तथा सामाजिक विकास मन्त्रालय (सामाजिक क्षेत्र), बागमती प्रदेश",
+      "url": "http://mosd.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "404 Client Error: Not Found for url: https://mosd.bagamati.gov.np/notice-board",
+      "name_verified": true
+    },
+    {
+      "id": "68a806cd3336b24b",
+      "name": "स्वास्थ्य तथा सामाजिक विकास मन्त्रालय (स्वास्थ्य क्षेत्र), बागमती प्रदेश",
+      "url": "https://moh.bagamati.gov.np/",
+      "category": "प्रदेश",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
     },
     {
       "id": "130a1d030748f468",
@@ -11454,415 +11629,6 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0
-    },
-    {
-      "id": "d4ffb57a223cffb6",
-      "name": "http://mocat.bagamati.gov.np/#",
-      "url": "http://mocat.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "95a90ea1d91d6c68",
-      "name": "http://moeap.bagamati.gov.np",
-      "url": "http://moeap.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "6d4748d53d887ee5",
-      "name": "http://moial.bagamati.gov.np",
-      "url": "http://moial.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 1
-    },
-    {
-      "id": "0f2eb7a52ec1b7ca",
-      "name": "http://mosd.bagamati.gov.np",
-      "url": "http://mosd.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "404 Client Error: Not Found for url: https://mosd.bagamati.gov.np/notice-board"
-    },
-    {
-      "id": "f3e4be8bbc1c27f1",
-      "name": "http://mowsei.bagamati.gov.np",
-      "url": "http://mowsei.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "54d25ce39e40fb8b",
-      "name": "http://ocs.bagamati.gov.np",
-      "url": "http://ocs.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "404 Client Error: Not Found for url: https://ocs.bagamati.gov.np/sites/ocsnew/files/2025-06/%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A8%E0%A5%A4%E0%A5%A6%E0%A5%A9%E0%A; 404 Client Error: Not Found for url: https://ocs.bagamati.gov.np/sites/ocsnew/files/2025-06/%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A8%E0%A5%A4%"
-    },
-    {
-      "id": "a5e2ffbc930da164",
-      "name": "http://pradeshsabha.bagamati.gov.np",
-      "url": "http://pradeshsabha.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "3bf3b374e0500a3b",
-      "name": "http://www.aicc.gov.np",
-      "url": "http://www.aicc.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "b432bf1bc4b78e73",
-      "name": "http://www.apf.gov.np/",
-      "url": "http://www.apf.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "b73c0b8706fedaa4",
-      "name": "http://www.cadp.gov.np",
-      "url": "http://www.cadp.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "66e41144c85d4f32",
-      "name": "http://www.moac.gov.np",
-      "url": "http://www.moac.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "a463af6f4d02f9e1",
-      "name": "http://www.mocs.gov.np/",
-      "url": "http://www.mocs.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "876c91f890a95964",
-      "name": "http://www.mod.gov.np",
-      "url": "http://www.mod.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "404 Client Error: Not Found for url: https://www.mod.gov.np/content/13362/bid-notice-canteen/%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%; 404 Client Error: Not Found for url: https://www.mod.gov.np/content/13294/ebid-notice-1/%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2"
-    },
-    {
-      "id": "f8674be0c71f8b46",
-      "name": "http://www.moe.gov.np",
-      "url": "http://www.moe.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "72549f5be60f0a14",
-      "name": "http://www.mofa.gov.np",
-      "url": "http://www.mofa.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "3c3cf022000faf50",
-      "name": "http://www.mofald.gov.np/",
-      "url": "http://www.mofald.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "f3cc9b9cc169161e",
-      "name": "http://www.mofsc.gov.np",
-      "url": "http://www.mofsc.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "5f1fa8c549ef2b00",
-      "name": "http://www.moga.gov.np",
-      "url": "http://www.moga.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "bbd7b9260f30e0e6",
-      "name": "http://www.moh.gov.np",
-      "url": "http://www.moh.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "f930f41d50cd3961",
-      "name": "http://www.moic.gov.np",
-      "url": "http://www.moic.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "404 Client Error: Not Found for url: https://www.moic.gov.np/carousel-detail/92/%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2; 404 Client Error: Not Found for url: https://www.moic.gov.np/content/13258/notice-requesting-opinions-suggestions-on-the-draft-bill/%20%20"
-    },
-    {
-      "id": "dd74c0352c91f3b5",
-      "name": "http://www.moir.gov.np",
-      "url": "http://www.moir.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "1fd91c3a6eda8f2e",
-      "name": "http://www.molrm.gov.np",
-      "url": "http://www.molrm.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "c29c9146903ef493",
-      "name": "http://www.moppw.gov.np",
-      "url": "http://www.moppw.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "ab5aa1c8ae8da7df",
-      "name": "http://www.mowcsw.gov.np",
-      "url": "http://www.mowcsw.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "ef3faef215a29d90",
-      "name": "http://www.nepal.gov.np",
-      "url": "http://www.nepal.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "404 Client Error: Not Found for url: http://www.nepal.gov.np/"
-    },
-    {
-      "id": "9a190427d0bc86d3",
-      "name": "http://www.npc.gov.np/",
-      "url": "http://www.npc.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "609579719d58a2bf",
-      "name": "http://www.opmcm.gov.np",
-      "url": "http://www.opmcm.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 2
-    },
-    {
-      "id": "f31627edaa6f0570",
-      "name": "http://www.peace.gov.np",
-      "url": "http://www.peace.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "ad4039c30684fc1e",
-      "name": "https://mofe.bagamati.gov.np",
-      "url": "https://mofe.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "68a806cd3336b24b",
-      "name": "https://moh.bagamati.gov.np",
-      "url": "https://moh.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "ea7a963419b9459f",
-      "name": "https://moics.bagamati.gov.np",
-      "url": "https://moics.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "2cd4a25a7b0ee878",
-      "name": "https://molet.bagamati.gov.np",
-      "url": "https://molet.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
-    },
-    {
-      "id": "85de91ba1e7e05a7",
-      "name": "https://molmac.bagamati.gov.np",
-      "url": "https://molmac.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "d814f0e79de2f66d",
-      "name": "https://molmcpa.bagamati.gov.np",
-      "url": "https://molmcpa.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "error",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "robots.txt unavailable"
-    },
-    {
-      "id": "290492cde6c3541d",
-      "name": "https://moyas.bagamati.gov.np",
-      "url": "https://moyas.bagamati.gov.np/",
-      "category": "संघीय निकाय",
-      "province": "राष्ट्रिय",
-      "district": "",
-      "status": "ok",
-      "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0,
-      "error": "404 Client Error: Not Found for url: https://moyas.bagamati.gov.np/category/information-center/; 404 Client Error: Not Found for url: https://moyas.bagamati.gov.np/category/notices-releases/s3mopid@gmail.com/"
     },
     {
       "id": "c45419a2eb28a744",
@@ -12802,6 +12568,32 @@
       "found": 0
     },
     {
+      "id": "66e41144c85d4f32",
+      "name": "कृषि तथा सहकारी मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.moac.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "3bf3b374e0500a3b",
+      "name": "कृषि सूचना तथा सञ्चार केन्द्र (पुरानो स्रोत)",
+      "url": "http://www.aicc.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
       "id": "5d28453ed8ae827d",
       "name": "कोष तथा लेखा नियन्त्रक कार्यालय काभ्रेपलाञ्चोक",
       "url": "https://www.fcgo.gov.np/",
@@ -13662,6 +13454,19 @@
       "found": 1
     },
     {
+      "id": "ef3faef215a29d90",
+      "name": "नेपाल सरकार पोर्टल",
+      "url": "http://www.nepal.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "404 Client Error: Not Found for url: http://www.nepal.gov.np/",
+      "name_verified": true
+    },
+    {
       "id": "ec5d5ab93fb1ead8",
       "name": "नेपाल हज समितिको सचिवालय",
       "url": "https://nepalhajj.moha.gov.np/",
@@ -13671,6 +13476,82 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0
+    },
+    {
+      "id": "72549f5be60f0a14",
+      "name": "परराष्ट्र मन्त्रालय",
+      "url": "http://www.mofa.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
+    },
+    {
+      "id": "609579719d58a2bf",
+      "name": "प्रधानमन्त्री तथा मन्त्रिपरिषद्को कार्यालय",
+      "url": "http://www.opmcm.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 2,
+      "name_verified": true
+    },
+    {
+      "id": "1fd91c3a6eda8f2e",
+      "name": "भूमिसुधार तथा व्यवस्थापन मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.molrm.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "c29c9146903ef493",
+      "name": "भौतिक योजना तथा निर्माण मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.moppw.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "ab5aa1c8ae8da7df",
+      "name": "महिला, बालबालिका तथा समाज कल्याण मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.mowcsw.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "876c91f890a95964",
+      "name": "रक्षा मन्त्रालय",
+      "url": "http://www.mod.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "404 Client Error: Not Found for url: https://www.mod.gov.np/content/13362/bid-notice-canteen/%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%; 404 Client Error: Not Found for url: https://www.mod.gov.np/content/13294/ebid-notice-1/%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2",
+      "name_verified": true
     },
     {
       "id": "c868db1ccdfb3ca1",
@@ -13694,6 +13575,18 @@
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 5
+    },
+    {
+      "id": "9a190427d0bc86d3",
+      "name": "राष्ट्रिय योजना आयोग",
+      "url": "http://www.npc.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true
     },
     {
       "id": "89cbb3b1f8477165",
@@ -13730,6 +13623,71 @@
       "found": 0
     },
     {
+      "id": "f3cc9b9cc169161e",
+      "name": "वन तथा भू-संरक्षण मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.mofsc.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "a463af6f4d02f9e1",
+      "name": "वाणिज्य तथा आपूर्ति मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.mocs.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "b73c0b8706fedaa4",
+      "name": "व्यावसायिक कृषि विकास आयोजना (पुरानो स्रोत)",
+      "url": "http://www.cadp.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "f31627edaa6f0570",
+      "name": "शान्ति तथा पुनर्निर्माण मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.peace.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "f8674be0c71f8b46",
+      "name": "शिक्षा तथा खेलकुद मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.moe.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
       "id": "f58c6cf9b4a74914",
       "name": "शिक्षा विज्ञान तथा प्रविधि मन्त्रालय",
       "url": "https://moest.gov.np/",
@@ -13763,6 +13721,45 @@
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0,
       "error": "robots.txt unavailable"
+    },
+    {
+      "id": "3c3cf022000faf50",
+      "name": "संघीय मामिला तथा स्थानीय विकास मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.mofald.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "5f1fa8c549ef2b00",
+      "name": "सामान्य प्रशासन मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.moga.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
+    },
+    {
+      "id": "dd74c0352c91f3b5",
+      "name": "सिँचाइ मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.moir.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
     },
     {
       "id": "4d47eaf49b498c39",
@@ -13842,6 +13839,19 @@
       "found": 0
     },
     {
+      "id": "f930f41d50cd3961",
+      "name": "सूचना तथा सञ्चार मन्त्रालय (पुरानो वेबसाइट)",
+      "url": "http://www.moic.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "404 Client Error: Not Found for url: https://www.moic.gov.np/carousel-detail/92/%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%2; 404 Client Error: Not Found for url: https://www.moic.gov.np/content/13258/notice-requesting-opinions-suggestions-on-the-draft-bill/%20%20",
+      "name_verified": true
+    },
+    {
       "id": "9533abd0fdf36263",
       "name": "स्वास्थ्य तथा जनसंख्या मन्त्रालय",
       "url": "https://mohp.gov.np/",
@@ -13852,6 +13862,19 @@
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 1,
       "error": "404 Client Error: Not Found for url: https://mohp.gov.np/pages/public-health-coordination-and-information-technology-division/%20"
+    },
+    {
+      "id": "bbd7b9260f30e0e6",
+      "name": "स्वास्थ्य तथा जनसंख्या मन्त्रालय (पुरानो स्रोत)",
+      "url": "http://www.moh.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "error",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "error": "robots.txt unavailable",
+      "name_verified": true
     },
     {
       "id": "a91c7669487a8769",
@@ -13930,11 +13953,13 @@
       "district": "",
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 0
+      "found": 0,
+      "name_verified": true,
+      "agency_group": "nrb"
     },
     {
       "id": "ebd1c1fdb273ed3e",
-      "name": "नेपाल राष्ट्र बैंक दरखास्त पोर्टल",
+      "name": "नेपाल राष्ट्र बैंक",
       "url": "https://www.jobs.nrb.org.np/recruitment/public/index",
       "category": "सार्वजनिक संस्थान",
       "province": "राष्ट्रिय",
@@ -13942,7 +13967,9 @@
       "status": "error",
       "last_checked": "2027-01-01T17:41:12+00:00",
       "found": 0,
-      "error": "robots.txt unavailable"
+      "error": "robots.txt unavailable",
+      "name_verified": true,
+      "agency_group": "nrb"
     },
     {
       "id": "70f3e09374c21c17",
@@ -13990,15 +14017,30 @@
       "error": "robots.txt disallows access"
     },
     {
+      "id": "b432bf1bc4b78e73",
+      "name": "सशस्त्र प्रहरी बल, नेपाल",
+      "url": "http://www.apf.gov.np/",
+      "category": "सुरक्षा निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "ok",
+      "last_checked": "2027-01-01T17:41:12+00:00",
+      "found": 0,
+      "name_verified": true,
+      "agency_group": "apf"
+    },
+    {
       "id": "46836d59c7b2cae4",
-      "name": "सशस्त्र प्रहरी बल",
+      "name": "सशस्त्र प्रहरी बल, नेपाल",
       "url": "https://bharna.apf.gov.np/",
       "category": "सुरक्षा निकाय",
       "province": "राष्ट्रिय",
       "district": "",
       "status": "ok",
       "last_checked": "2027-01-01T17:41:12+00:00",
-      "found": 2
+      "found": 2,
+      "name_verified": true,
+      "agency_group": "apf"
     },
     {
       "id": "509910eb0253ce05",
@@ -25286,5 +25328,5 @@
       "error": "404 Client Error: Not Found for url: https://helambumun.gov.np/information-officer"
     }
   ],
-  "registry_updated_at": "2027-01-01T18:02:29+00:00"
+  "registry_updated_at": "2027-01-01T18:10:07+00:00"
 }
