@@ -1,0 +1,379 @@
+{
+  "updated_at": null,
+  "directory_status": "पहिलो स्वचालित जाँच बाँकी",
+  "notices": [
+    {
+      "id": "92116f5dde31c000c1c362e7",
+      "title": "प्रहरी निरीक्षक तथा प्रहरी जवान पदमा नयाँ भर्नाका लागि दरखास्त आव्हान",
+      "url": "https://nepalpolice.gov.np/ne/news/11043/",
+      "organization": "नेपाल प्रहरी",
+      "source_id": "61408d7425599a36",
+      "category": "सुरक्षा निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "published": "२०८३-०८-२५",
+      "first_seen": "2027-01-01T17:09:43+00:00",
+      "last_seen": "2027-01-01T17:09:43+00:00"
+    },
+    {
+      "id": "3f244a56ac11727fb79b0579",
+      "title": "प्रहरी सहायक निरीक्षक तथा प्रहरी कार्यालय सहयोगी पदमा नयाँ भर्नाका लागि दरखास्त आव्हान",
+      "url": "https://nepalpolice.gov.np/ne/news/10479/",
+      "organization": "नेपाल प्रहरी",
+      "source_id": "61408d7425599a36",
+      "category": "सुरक्षा निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "published": null,
+      "first_seen": "2027-01-01T17:09:43+00:00",
+      "last_seen": "2027-01-01T17:09:43+00:00"
+    },
+    {
+      "id": "ba3afbc4ff9e023f2fdc7551",
+      "title": "खुला प्रतियोगितात्मक परीक्षाद्वारा पदपूर्ति गरिने पदको दरखास्त आह्वान सम्बन्धी सूचना",
+      "url": "https://www.nrb.org.np/contents/uploads/2026/11/Open-Competition-Vacancy-2083.pdf",
+      "organization": "नेपाल राष्ट्र बैंक",
+      "source_id": "1579e375203575a3",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "published": null,
+      "first_seen": "2027-01-01T17:09:43+00:00",
+      "last_seen": "2027-01-01T17:09:43+00:00"
+    },
+    {
+      "id": "c5b4220ed723c8ad13974430",
+      "title": "अधिकृतस्तर सातौँ तहको खुला तथा समावेशी प्रतियोगितात्मक परीक्षाको विज्ञापन",
+      "url": "https://ppsc.lumbini.gov.np/media/publications/126.%E0%A4%85%E0%A4%A7%E0%A4%95%E0%A4%A4_%E0%A4%B8%E0%A4%A4_%E0%A4%96%E0%A4%B2_-_%E0%A4%B5%E0%A4%9C%E0%A4%9E%E0%A4%AA%E0%A4%A8_%E0%A4%B8%E0%A4%9A%E0%A4%A8-Website.pdf",
+      "organization": "लुम्बिनी प्रदेश लोक सेवा आयोग",
+      "source_id": "27ad1b0a8af08b5d",
+      "category": "प्रदेश लोक सेवा",
+      "province": "लुम्बिनी प्रदेश",
+      "district": "",
+      "published": null,
+      "first_seen": "2027-01-01T17:09:43+00:00",
+      "last_seen": "2027-01-01T17:09:43+00:00"
+    },
+    {
+      "id": "ec3dfb79064da97188c24135",
+      "title": "स्थानीय सरकारी सेवा अन्तर्गत अधिकृतस्तर आठौँ तथा सातौँ तहका पदहरुको खुला तथा समावेशी प्रतियोगितात्मक परीक्षाको विज्ञापन",
+      "url": "https://koshi.gov.np/storage/notice-files/psc/advertisement/c271ece3b652b3efe28c1403d31204927352095bae8e8b9df113b66a4e70190d.pdf",
+      "organization": "कोशी प्रदेश लोक सेवा आयोग",
+      "source_id": "e9495aae9a9a0636",
+      "category": "प्रदेश लोक सेवा",
+      "province": "कोशी प्रदेश",
+      "district": "",
+      "published": "२०८३/६/२६",
+      "first_seen": "2027-01-01T17:09:43+00:00",
+      "last_seen": "2027-01-01T17:09:43+00:00"
+    }
+  ],
+  "sources": [
+    {
+      "id": "57df53c288e721d1",
+      "name": "लोक सेवा आयोग",
+      "url": "https://psc.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "e9495aae9a9a0636",
+      "name": "कोशी प्रदेश लोक सेवा आयोग",
+      "url": "https://psc.koshi.gov.np/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "कोशी प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "ba6bd8487e51dc41",
+      "name": "मधेश प्रदेश लोक सेवा आयोग",
+      "url": "https://ppsc.p2.gov.np/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "मधेश प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "a870d4a9869af9cf",
+      "name": "बागमती प्रदेश लोक सेवा आयोग",
+      "url": "https://spsc.bagamati.gov.np/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "बागमती प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "c8a7f0b1c63ff5f1",
+      "name": "गण्डकी प्रदेश लोक सेवा आयोग",
+      "url": "https://ppsc.gandaki.gov.np/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "गण्डकी प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "27ad1b0a8af08b5d",
+      "name": "लुम्बिनी प्रदेश लोक सेवा आयोग",
+      "url": "https://ppsc.lumbini.gov.np/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "लुम्बिनी प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "aa67c7f220a0674d",
+      "name": "कर्णाली प्रदेश लोक सेवा आयोग",
+      "url": "https://ppsc.karnali.gov.np/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "कर्णाली प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "5537fb24a749e0fb",
+      "name": "सुदूरपश्चिम प्रदेश लोक सेवा आयोग",
+      "url": "https://www.psc.sudurpashchim.gov.np/public/",
+      "category": "प्रदेश लोक सेवा",
+      "province": "सुदूरपश्चिम प्रदेश",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "11c34642ffe078e4",
+      "name": "शिक्षक सेवा आयोग",
+      "url": "https://tsc.gov.np/",
+      "category": "शिक्षा",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "61408d7425599a36",
+      "name": "नेपाल प्रहरी",
+      "url": "https://nepalpolice.gov.np/",
+      "category": "सुरक्षा निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "46836d59c7b2cae4",
+      "name": "सशस्त्र प्रहरी बल",
+      "url": "https://bharna.apf.gov.np/",
+      "category": "सुरक्षा निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "c465129ffe8b9aac",
+      "name": "नेपाली सेना",
+      "url": "https://www.nepalarmy.mil.np/",
+      "category": "सुरक्षा निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "6d422f8f2992c574",
+      "name": "नेपाल टेलिकम",
+      "url": "https://www.ntc.net.np/post/html-only",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "70f3e09374c21c17",
+      "name": "नेपाल विद्युत प्राधिकरण",
+      "url": "https://www.nea.org.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "1579e375203575a3",
+      "name": "नेपाल राष्ट्र बैंक",
+      "url": "https://www.nrb.org.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "ebd1c1fdb273ed3e",
+      "name": "नेपाल राष्ट्र बैंक दरखास्त पोर्टल",
+      "url": "https://www.jobs.nrb.org.np/recruitment/public/index",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "1be43a5aa67f8086",
+      "name": "संघीय मामिला तथा सामान्य प्रशासन मन्त्रालय",
+      "url": "https://mofaga.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "9533abd0fdf36263",
+      "name": "स्वास्थ्य तथा जनसंख्या मन्त्रालय",
+      "url": "https://mohp.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "f58c6cf9b4a74914",
+      "name": "शिक्षा विज्ञान तथा प्रविधि मन्त्रालय",
+      "url": "https://moest.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "501a9b52c0137fdf",
+      "name": "गृह मन्त्रालय",
+      "url": "https://www.moha.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "4fdbfe34a8b5d3c2",
+      "name": "अर्थ मन्त्रालय",
+      "url": "https://mof.gov.np/",
+      "category": "संघीय निकाय",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "14374ab904f71080",
+      "name": "त्रिभुवन विश्वविद्यालय",
+      "url": "https://tu.edu.np/",
+      "category": "शिक्षा",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "9d0da6ade367468d",
+      "name": "त्रिभुवन विश्वविद्यालय सेवा आयोग",
+      "url": "https://tusc.tu.edu.np/",
+      "category": "शिक्षा",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "0726c6996fdc7cf3",
+      "name": "राष्ट्रिय वाणिज्य बैंक",
+      "url": "https://www.rbb.com.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "d670511591e25457",
+      "name": "नेपाल बैंक",
+      "url": "https://www.nepalbank.com.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "16396583c659b10a",
+      "name": "कृषि विकास बैंक",
+      "url": "https://adbl.gov.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "91fe9650828d7015",
+      "name": "कर्मचारी सञ्चय कोष",
+      "url": "https://www.epf.org.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "6a5747752d01f98a",
+      "name": "नागरिक लगानी कोष",
+      "url": "https://www.nlk.org.np/",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending"
+    },
+    {
+      "id": "a4f06b0461bbb7e4",
+      "name": "काठमाडौं महानगरपालिका",
+      "url": "https://kathmandu.gov.np/",
+      "category": "स्थानीय तह",
+      "province": "बागमती प्रदेश",
+      "district": "काठमाडौं",
+      "status": "pending"
+    },
+    {
+      "id": "8d5341a83afd5803",
+      "name": "ललितपुर महानगरपालिका",
+      "url": "https://lalitpurmun.gov.np/",
+      "category": "स्थानीय तह",
+      "province": "बागमती प्रदेश",
+      "district": "ललितपुर",
+      "status": "pending"
+    },
+    {
+      "id": "d559dea8089263e4",
+      "name": "पोखरा महानगरपालिका",
+      "url": "https://pokharamun.gov.np/",
+      "category": "स्थानीय तह",
+      "province": "गण्डकी प्रदेश",
+      "district": "कास्की",
+      "status": "pending"
+    },
+    {
+      "id": "d4a71863d68929f8",
+      "name": "भरतपुर महानगरपालिका",
+      "url": "https://bharatpurmun.gov.np/",
+      "category": "स्थानीय तह",
+      "province": "बागमती प्रदेश",
+      "district": "चितवन",
+      "status": "pending"
+    },
+    {
+      "id": "6c468cc3b98a28c4",
+      "name": "वीरगञ्ज महानगरपालिका",
+      "url": "https://birgunjmun.gov.np/",
+      "category": "स्थानीय तह",
+      "province": "मधेश प्रदेश",
+      "district": "पर्सा",
+      "status": "pending"
+    },
+    {
+      "id": "7b8bc14ab04a06d2",
+      "name": "विराटनगर महानगरपालिका",
+      "url": "https://biratnagarmun.gov.np/",
+      "category": "स्थानीय तह",
+      "province": "कोशी प्रदेश",
+      "district": "मोरङ",
+      "status": "pending"
+    }
+  ]
+}
