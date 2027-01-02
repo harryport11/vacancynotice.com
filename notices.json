@@ -3,6 +3,32 @@
   "directory_status": "७५३/७५३ स्थानीय तह · ७/७ प्रदेश · स्थायी सूची",
   "notices": [
     {
+      "id": "7a1547858bc3635b50d22872",
+      "title": "Notice Regarding Seniority-Based Promotion, Performance-Based Promotion, and Open and Inclusive Competitive Examinations for the Fiscal Year 2083/84.",
+      "url": "https://noc.org.np/notices/notice-regarding-seniority-based-promotion-performance-based-promotion-and-open-and-inclusive-competitive-examinations-for-the-fiscal-year-208384",
+      "organization": "नेपाल आयल निगम लिमिटेड",
+      "source_id": "c6dc562218912258",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "published": "January 1, 2027",
+      "first_seen": "2027-01-02T17:08:18+00:00",
+      "last_seen": "2027-01-02T17:08:18+00:00"
+    },
+    {
+      "id": "823aae026f887983382f7e90",
+      "title": "खुला/समावेशी प्रतियोगितात्मक परीक्षाको दरखास्त आव्हान सम्बन्धी विज्ञापन (सूचना नं. ११/२०८२–८३)",
+      "url": "https://noc.org.np/notices/khalsamavasha-paratayagatatamaka-parakashhaka-tharakhasata-aavahana-samabnathha-vajaniapana-sacana-na",
+      "organization": "नेपाल आयल निगम लिमिटेड",
+      "source_id": "c6dc562218912258",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "published": null,
+      "first_seen": "2027-01-02T17:08:18+00:00",
+      "last_seen": "2027-01-02T17:08:18+00:00"
+    },
+    {
       "id": "0cdf3776294a85adba90e0f2",
       "title": "प्रदेश निजामती सेवा र स्थानीय सेवा (अप्राविधिक/प्राविधिक) तर्फका अधिकृत सातौँ र आठौँ तहका विभिन्न पदहरूको अन्तर तह र खुला तथा समावेशी प्रतियोगितात्मक परीक्षाको विज्ञापन २४ मंसिर, २०८३",
       "url": "https://spsc.bagamati.gov.np/content/487/advertisement-of-inter-level-and-open-and-inclusive/",
@@ -13999,6 +14025,19 @@
       "status": "ok",
       "last_checked": "2027-01-02T13:04:33+00:00",
       "found": 1
+    },
+    {
+      "id": "c6dc562218912258",
+      "name": "नेपाल आयल निगम लिमिटेड",
+      "url": "https://noc.org.np/notices/category/vacancy-notice",
+      "category": "सार्वजनिक संस्थान",
+      "province": "राष्ट्रिय",
+      "district": "",
+      "status": "pending",
+      "name_verified": true,
+      "agency_group": "noc",
+      "search_aliases": "Nepal Oil Corporation Limited NOC nepaloil",
+      "found": 2
     },
     {
       "id": "6d422f8f2992c574",

@@ -171,7 +171,7 @@ const matchesScope=(r,c,p,dist='')=>(!c||r.category===c)&&(!p||r.province===p)&&
 function districtOptions(d,p){return [...new Set((d.sources||[]).filter(s=>s.category==='स्थानीय तह'&&s.province===p&&s.district).map(s=>s.district))].sort((a,b)=>a.localeCompare(b,'ne'))}
 function agencyOptions(d,c,p,dist=''){
   const entries=new Map();
-  for(const s of d.sources||[])if(matchesScope(s,c,p,dist)&&s.name_verified!==false&&validAgencyName(s.name))entries.set(s.agencyKey,{key:s.agencyKey,name:s.name,district:s.district,province:s.province,search:domainOf(s.url)});
+  for(const s of d.sources||[])if(matchesScope(s,c,p,dist)&&s.name_verified!==false&&validAgencyName(s.name))entries.set(s.agencyKey,{key:s.agencyKey,name:s.name,district:s.district,province:s.province,search:[domainOf(s.url),s.search_aliases||""].join(" ")});
   for(const n of d.notices||[])if(n.category!=='स्थानीय तह'&&matchesScope(n,c,p,dist)&&validAgencyName(n.organization)&&!entries.has(n.agencyKey))entries.set(n.agencyKey,{key:n.agencyKey,name:n.organization,district:n.district,province:n.province,search:domainOf(n.url)});
   const names=new Map();for(const x of entries.values())names.set(x.name,(names.get(x.name)||0)+1);
   return [...entries.values()].map(x=>({value:x.key,search:x.search,label:names.get(x.name)>1?x.name+' ('+(x.district||x.province||'राष्ट्रिय')+')':x.name})).sort((a,b)=>a.label.localeCompare(b.label,'ne'));

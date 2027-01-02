@@ -2,7 +2,7 @@
 """Public vacancy index. Polite, bounded HTML crawler; no sign-in, no CAPTCHA bypass."""
 import concurrent.futures as cf
 import datetime as dt
-import hashlib, json, re, sys, threading, time
+import hashlib, json, re, shutil, sys, threading, time
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit, unquote
 from urllib.robotparser import RobotFileParser
@@ -19,6 +19,10 @@ LOCAL = "स्थानीय तह"
 FED = "संघीय निकाय"
 PROV = "प्रदेश लोक सेवा"
 PUBLIC = "सार्वजनिक संस्थान"
+NOC_HOST = "noc.org.np"
+NOC_NAME = "नेपाल आयल निगम लिमिटेड"
+NOC_URL = "https://noc.org.np/notices/category/vacancy-notice"
+NOC_ALIASES = "Nepal Oil Corporation Limited NOC nepaloil"
 NOW = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 TEXT = re.compile(r"\s+")
 POS = re.compile(r"पद\s*प[ूु]र्त[िी]|पद\s*पूर्ती|रिक्त\s*पद|दरखास्त\s*(?:आह्वान|आव्हान|आव्‍हान|माग|दिने)|आवेदन\s*(?:आह्वान|आव्हान|माग)|करार(?:मा|को|बाट)?\s*(?:सेवा|नियुक्ति|पद|कर्मचारी|भर्ना|नियुक्त|लिने)|(?:सेवा|पद).{0,24}करारमा|जनशक्ति\s*(?:माग|आवश्यक)|(?:विज्ञापन|बिज्ञापन)\s*(?:आह्वान|आव्हान)|सेवा\s*करार|कर्मचारी\s*(?:आवश्यक|माग|भर्ना)|शिक्षक\s*(?:आवश्यक|माग|भर्ना)|नयाँ\s*भर्ना|खुला.{0,45}(?:विज्ञापन|प्रतियोगिता)|(?:परीक्षा|पद).{0,30}(?:विज्ञापन|बिज्ञापन)|(?:विज्ञापन|बिज्ञापन).{0,30}(?:पद|खुला)|\bvacanc(?:y|ies)\b|\bjob\s*(?:opening|vacancy|advertisement|notice)|\brecruitment\s*(?:notice|advertisement)|\bcall\s+for\s+applications\b|\bcareer\s+opportunities\b", re.I)
@@ -26,7 +30,7 @@ NEG = re.compile(r"नतिजा|सिफारिस|स्वीकृत\s
 NAV = re.compile(r"^\s*(?:सूचना(?:हरू|हरु)?|सूचना तथा समाचार|विज्ञापन(?:हरू|हरु)?|पदपूर्ति(?: सूचना)?|vacanc(?:y|ies)(?: notice[s]?)?|career[s]?|notices?(?: and news)?|advertisements?|recruitment|see more|read more|view all|विस्तृत|थप हेर्नुहोस्|download|pdf|click here|यहाँ क्लिक गर्नुहोस्)\s*$", re.I)
 SECTION = re.compile(r"vacanc|advertise|notice|career|recruit|job|suchana|सूचना|विज्ञापन|बिज्ञापन|भर्ना|पदपूर्ति|दरखास्त|समाचार", re.I)
 DATE = re.compile(r"(?<!\d)(?:20[0-9]{2}|२०[०-९]{2})[./-](?:[0-9०-९]{1,2})[./-](?:[0-9०-९]{1,2})(?!\d)")
-OFFICIAL_EXACT = {"ntc.net.np","nrb.org.np","nea.org.np","tu.edu.np","ku.edu.np","nac.com.np","nac.org.np","nepalairlines.com.np","ntc.net.np","rbb.com.np","nepalbank.com.np","adbl.gov.np","epf.org.np","nlk.org.np","civilservicehospital.gov.np"}
+OFFICIAL_EXACT = {"noc.org.np","ntc.net.np","nrb.org.np","nea.org.np","tu.edu.np","ku.edu.np","nac.com.np","nac.org.np","nepalairlines.com.np","ntc.net.np","rbb.com.np","nepalbank.com.np","adbl.gov.np","epf.org.np","nlk.org.np","civilservicehospital.gov.np"}
 TLS = threading.local()
 ROBOT_CACHE = {}; LOCK = threading.Lock()
 
@@ -146,6 +150,7 @@ def discover_local():
 # https://infobank.bagamati.gov.np/ ; historical ministries retain their old-source labels.
 # https://apf.gov.np/ ; https://www.nrb.org.np/
 AGENCY_NAMES = {
+    NOC_HOST: NOC_NAME,
     "mocat.bagamati.gov.np": "संस्कृति तथा पर्यटन मन्त्रालय, बागमती प्रदेश",
     "moeap.bagamati.gov.np": "आर्थिक मामिला तथा योजना मन्त्रालय, बागमती प्रदेश",
     "moial.bagamati.gov.np": "आन्तरिक मामिला, कानून तथा सहकारी मन्त्रालय, बागमती प्रदेश",
@@ -186,6 +191,7 @@ AGENCY_NAMES = {
     "jobs.nrb.org.np": "नेपाल राष्ट्र बैंक"
 }
 AGENCY_GROUPS = {
+    NOC_HOST: "noc",
     "apf.gov.np": "apf",
     "bharna.apf.gov.np": "apf",
     "nrb.org.np": "nrb",
@@ -235,6 +241,8 @@ def apply_agency_labels(sources):
         elif url_label(s.get("name","")) or not clean(s.get("name","")):
             s["name_verified"]=False
         if h in AGENCY_GROUPS:s["agency_group"]=AGENCY_GROUPS[h]
+        if h == NOC_HOST:
+            s.update(name=NOC_NAME,category=PUBLIC,province="राष्ट्रिय",name_verified=True,search_aliases=NOC_ALIASES)
 
 def reconcile_notice_labels(notices,sources):
     for n in notices.values():
@@ -253,7 +261,80 @@ def discover_directory(url, province=None, domain=None):
             root=urlunsplit((p.scheme,p.netloc,"/","",""))
             if root not in out:out[root]=source(name,root,"प्रदेश" if province else FED,province or "राष्ट्रिय")
     return list(out.values())[:40] if domain else list(out.values())
+
+# NOC's current official vacancy category is populated by JavaScript.
+# Restrict the extraction to actual notice detail links in the listing's main
+# section. The newest notice may combine promotion AND open recruitment.
+NOC_OPEN = re.compile(r"open\s+(?:and|&)\s+inclusive\s+competitive\s+examinations?|खुला\s*[/, तथा र]+\s*समावेशी.{0,100}(?:दरखास्त|विज्ञापन|प्रतियोगिता)|खुला.{0,50}(?:प्रतियोगितात्मक|समावेशी).{0,100}(?:दरखास्त|विज्ञापन)", re.I)
+NOC_NOT_AD = re.compile(r"नतिजा|सिफारिस|नामावली|अन्तर्वार्ता|अन्तरवार्ता|परीक्षा\s*(?:केन्द्र|भवन|कार्यक्रम|तालिका)|परीक्षाफल|पाठ्यक्रम|बोलपत्र|टेन्डर|shortlist|result|interview|syllabus|exam\s*(?:schedule|center)|admit\s*card|tender|procurement", re.I)
+EN_DATE = re.compile(r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}\b", re.I)
+def noc_notice_anchor(a, page):
+    u=canonical(urljoin(page,a.get("href","")))
+    path=urlsplit(u).path
+    return u if allowed(u) and host(u)==NOC_HOST and path.startswith("/notices/") and not path.startswith("/notices/category/") and path.rstrip("/")!="/notices" else None
+def noc_date(anchor,page):
+    for node in [anchor]+list(anchor.parents)[:4]:
+        if getattr(node,"name",None) in {"main","body","html","[document]"}:break
+        linked={noc_notice_anchor(a,page) for a in node.select("a[href]")}
+        if len(linked-{None})>1:break
+        txt=clean(node.get_text(" ",strip=True))
+        m=DATE.search(txt) or EN_DATE.search(txt)
+        if m:return m.group()
+    return None
+def extract_noc(soup,page,s):
+    notices={}
+    for a in soup.select("main a[href]"):
+        u=noc_notice_anchor(a,page)
+        title=clean(a.get_text(" ",strip=True))
+        if not u or len(title)<12 or len(title)>460 or NOC_NOT_AD.search(title):continue
+        if not (NOC_OPEN.search(title) or (POS.search(title) and not NEG.search(title))):continue
+        n=make_notice(title,u,s,noc_date(a,page));notices[n["id"]]=n
+    return list(notices.values())
+def render_noc(url):
+    # The Linux GitHub Actions runner provides Chrome. Playwright is used only
+    # for this public JS-rendered listing. No accounts, private APIs or bot bypass.
+    from playwright.sync_api import sync_playwright
+    delay=robots(url);time.sleep(delay)
+    executable=next((p for name in ("google-chrome","google-chrome-stable","chromium","chromium-browser") if (p:=shutil.which(name))),None)
+    with sync_playwright() as p:
+        opts={"headless":True}
+        if executable:opts["executable_path"]=executable
+        browser=p.chromium.launch(**opts)
+        try:
+            context=browser.new_context(user_agent=UA, java_script_enabled=True, service_workers="block", accept_downloads=False)
+            def route_request(route):
+                req=route.request;h=host(req.url)
+                if req.method!="GET" or not allowed(req.url) or not (h==NOC_HOST or h.endswith("."+NOC_HOST)) or req.resource_type in {"image","media","font"}:
+                    route.abort()
+                else:route.continue_()
+            context.route("**/*",route_request)
+            page=context.new_page()
+            response=page.goto(url,wait_until="domcontentloaded",timeout=25000)
+            if response and response.status in (401,403,429):raise PermissionError(f"HTTP {response.status}; not retried")
+            if response and response.status>=400:raise RuntimeError(f"HTTP {response.status}")
+            page.wait_for_selector('main a[href*="/notices/"]:not([href*="/category/"])',timeout=20000)
+            if host(page.url)!=NOC_HOST:raise ValueError("non-official redirect")
+            return BeautifulSoup(page.content(),"html.parser"),page.url
+        finally:browser.close()
+def crawl_noc(s):
+    out=dict(s)
+    try:
+        soup,final=fetch(s["url"])
+        # Avoid re-rendering when the full notice listing is already server-rendered.
+        if not any(noc_notice_anchor(a,final) for a in soup.select("main a[href]")):
+            soup,final=render_noc(s["url"])
+        if not any(noc_notice_anchor(a,final) for a in soup.select("main a[href]")):
+            raise RuntimeError("NOC vacancy listing did not expose notice links")
+        items=extract_noc(soup,final,s)
+        out.update(last_checked=NOW,status="ok",found=len(items));out.pop("error",None)
+        return out,items
+    except Exception as e:
+        msg=str(e)[:300]
+        out.update(last_checked=NOW,status="blocked" if isinstance(e,PermissionError) else "error",found=0,error=msg)
+        return out,[]
+
 def crawl(s):
+    if host(s["url"])==NOC_HOST:return crawl_noc(s)
     seen=set(); all_notices={}; out=dict(s); errors=[]; queue=[s["url"]]; good=0
     # Homepage + up to 5 relevant public listings, per origin per run.
     while queue and len(seen)<6:
