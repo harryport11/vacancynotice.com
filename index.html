@@ -97,6 +97,27 @@ footer{padding:7px 22px;font-size:11px;flex-shrink:0}.footer{max-width:1236px;ga
   footer{padding:10px 12px}
 }
 @media(max-height:559px){.toolbar{position:relative;top:auto}}
+
+/* Searchable dropdowns: native select values remain the source of truth. */
+.select-combo{position:relative;min-width:0}
+.select-combo .combo-input{display:block;width:100%;padding-right:32px;text-overflow:ellipsis;cursor:text}
+.combo-toggle{position:absolute;top:0;right:0;height:37px;width:31px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:0 7px 7px 0}
+.combo-toggle::before{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.select-combo.is-open .combo-toggle::before{transform:rotate(225deg) translateY(-2px)}
+.combo-list{position:absolute;top:calc(100% + 5px);left:0;right:0;min-width:100%;width:max-content;max-width:min(420px,85vw);max-height:min(260px,38vh);overflow:auto;overscroll-behavior:contain;z-index:20;padding:4px;background:#fff;border:1px solid #cdd8e4;border-radius:8px;box-shadow:0 8px 24px #16294326;scrollbar-width:thin}
+.combo-list[hidden]{display:none}
+.combo-option{font-size:13px;line-height:1.45;padding:8px 10px;border-radius:5px;cursor:pointer;overflow-wrap:anywhere}
+.combo-option[aria-selected="true"]{color:var(--blue);font-weight:700;background:#eaf1fc}
+.combo-option.is-active,.combo-option:hover{background:#dceaff;color:#173e78;outline:1px solid #b4d1fa}
+.combo-empty{font-size:12px;color:var(--muted);padding:9px 10px}
+.select-combo .combo-input:disabled,.combo-toggle:disabled{cursor:not-allowed}
+.select-combo.is-open{z-index:30}
+#agency-combo .combo-list{left:auto;right:0}
+@media(max-width:780px){
+  .combo-list{width:100%;max-width:100%;max-height:min(240px,35vh)}
+  .combo-option{padding:9px 8px}
+}
+
 </style>
 </head>
 <body>
@@ -150,12 +171,106 @@ const matchesScope=(r,c,p,dist='')=>(!c||r.category===c)&&(!p||r.province===p)&&
 function districtOptions(d,p){return [...new Set((d.sources||[]).filter(s=>s.category==='स्थानीय तह'&&s.province===p&&s.district).map(s=>s.district))].sort((a,b)=>a.localeCompare(b,'ne'))}
 function agencyOptions(d,c,p,dist=''){
   const entries=new Map();
-  for(const s of d.sources||[])if(matchesScope(s,c,p,dist)&&s.name_verified!==false&&validAgencyName(s.name))entries.set(s.agencyKey,{key:s.agencyKey,name:s.name,district:s.district,province:s.province});
-  for(const n of d.notices||[])if(n.category!=='स्थानीय तह'&&matchesScope(n,c,p,dist)&&validAgencyName(n.organization)&&!entries.has(n.agencyKey))entries.set(n.agencyKey,{key:n.agencyKey,name:n.organization,district:n.district,province:n.province});
+  for(const s of d.sources||[])if(matchesScope(s,c,p,dist)&&s.name_verified!==false&&validAgencyName(s.name))entries.set(s.agencyKey,{key:s.agencyKey,name:s.name,district:s.district,province:s.province,search:domainOf(s.url)});
+  for(const n of d.notices||[])if(n.category!=='स्थानीय तह'&&matchesScope(n,c,p,dist)&&validAgencyName(n.organization)&&!entries.has(n.agencyKey))entries.set(n.agencyKey,{key:n.agencyKey,name:n.organization,district:n.district,province:n.province,search:domainOf(n.url)});
   const names=new Map();for(const x of entries.values())names.set(x.name,(names.get(x.name)||0)+1);
-  return [...entries.values()].map(x=>({value:x.key,label:names.get(x.name)>1?x.name+' ('+(x.district||x.province||'राष्ट्रिय')+')':x.name})).sort((a,b)=>a.label.localeCompare(b.label,'ne'));
+  return [...entries.values()].map(x=>({value:x.key,search:x.search,label:names.get(x.name)>1?x.name+' ('+(x.district||x.province||'राष्ट्रिय')+')':x.name})).sort((a,b)=>a.label.localeCompare(b.label,'ne'));
 }
 function provinceOptions(c){return hideProvince(c)?[]:provinceOnly(c)?PROVINCES:[...PROVINCES,'राष्ट्रिय']}
+
+// Search the existing options by their displayed names, with common English
+// category/province names and source domains as supplementary search terms.
+const filterAliases={
+  'संघ':'federal central sangh sangha','प्रदेश':'province pradesh provincial',
+  'स्थानीय तह':'local level municipality sthaniya tah isthaniya taha',
+  'सुरक्षा निकाय':'security police army suraksha nikay','सार्वजनिक संस्थान':'public enterprise corporation sansthan',
+  'कोशी प्रदेश':'koshi koshee','मधेश प्रदेश':'madhesh madesh madhes','बागमती प्रदेश':'bagmati bagamati',
+  'गण्डकी प्रदेश':'gandaki','लुम्बिनी प्रदेश':'lumbini','कर्णाली प्रदेश':'karnali','सुदूरपश्चिम प्रदेश':'sudurpashchim sudurpaschim sudurpaschim far west',
+  'राष्ट्रिय':'national rastriya'
+};
+const searchable = s=>normalize(s).replace(/[\u200c\u200d]/g,'').trim();
+const combos=new Map();
+function enhanceSelect(id){
+  const select=$(id), field=select.closest('.field'), label=field.querySelector('label'),
+    wrap=el('div',null,'select-combo'), input=el('input',null,'combo-input'),
+    toggle=el('button',null,'combo-toggle'), list=el('div',null,'combo-list');
+  wrap.id=id+'-combo'; input.id=id+'-search'; list.id=id+'-options';
+  input.type='text';input.autocomplete='off';input.spellcheck=false;
+  input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');
+  input.setAttribute('aria-controls',list.id);input.setAttribute('aria-expanded','false');
+  toggle.type='button';toggle.tabIndex=-1;toggle.setAttribute('aria-label',label.textContent+' विकल्प खोल्नुहोस्');
+  list.setAttribute('role','listbox');list.setAttribute('aria-label',label.textContent+' विकल्प');list.hidden=true;
+  label.htmlFor=input.id;
+  select.hidden=true;select.tabIndex=-1;select.setAttribute('aria-hidden','true');
+  select.after(wrap);wrap.append(input,toggle,list);
+  let opened=false,filtered=[],highlight=-1;
+  function sync(){
+    input.disabled=select.disabled;toggle.disabled=select.disabled;
+    if(select.disabled&&opened)close();
+    if(!opened){input.value=select.selectedOptions[0]?.textContent||'';input.placeholder='नाम टाइप गर्नुहोस्...'}
+    else draw(input.value);
+  }
+  function setActive(index,scroll=true){
+    highlight=index;
+    for(const node of list.querySelectorAll('.combo-option'))node.classList.toggle('is-active',Number(node.dataset.index)===index);
+    const node=index>=0?list.querySelector('[data-index="'+index+'"]'):null;
+    if(node){input.setAttribute('aria-activedescendant',node.id);if(scroll)node.scrollIntoView({block:'nearest'})}
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function draw(query){
+    const terms=searchable(query).split(/\s+/).filter(Boolean);
+    filtered=Array.from(select.options).filter(option=>!option.disabled&&terms.every(term=>searchable([option.textContent,filterAliases[option.value]||'',option.dataset.search||''].join(' ')).includes(term)));
+    list.replaceChildren();list.scrollTop=0;
+    filtered.forEach((option,i)=>{
+      const row=el('div',option.textContent,'combo-option');row.id=id+'-option-'+i;
+      row.dataset.index=i;row.setAttribute('role','option');row.setAttribute('aria-selected',String(option.value===select.value));
+      row.addEventListener('mousedown',e=>e.preventDefault());
+      row.addEventListener('click',()=>choose(i));list.append(row);
+    });
+    if(!filtered.length){const empty=el('div','मिल्ने विकल्प भेटिएन।','combo-empty');empty.setAttribute('role','status');list.append(empty)}
+    const selectedIndex=filtered.findIndex(o=>o.value===select.value);
+    setActive(terms.length?(filtered.length?0:-1):(selectedIndex>=0?selectedIndex:filtered.length?0:-1),false);
+  }
+  function open(){
+    if(opened||select.disabled)return;
+    for(const [other,combo] of combos)if(other!==id)combo.close();
+    opened=true;wrap.classList.add('is-open');list.hidden=false;
+    input.setAttribute('aria-expanded','true');input.value='';input.placeholder='नाम टाइप गर्नुहोस्...';draw('');
+    if(document.activeElement!==input)input.focus();
+  }
+  function close(){
+    if(!opened)return;
+    opened=false;wrap.classList.remove('is-open');list.hidden=true;
+    input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');sync();
+  }
+  function choose(i){
+    const option=filtered[i];if(!option)return;
+    const changed=select.value!==option.value;
+    select.value=option.value;close();
+    if(changed)select.dispatchEvent(new Event('change',{bubbles:true}));
+    sync();
+  }
+  input.addEventListener('focus',open);input.addEventListener('click',open);
+  input.addEventListener('input',()=>{if(!opened){const q=input.value;open();input.value=q}draw(input.value)});
+  toggle.addEventListener('mousedown',e=>e.preventDefault());
+  toggle.addEventListener('click',()=>opened?close():open());
+  input.addEventListener('keydown',e=>{
+    if(e.isComposing)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();if(!opened){open();return}
+      if(filtered.length)setActive(Math.max(0,Math.min(filtered.length-1,highlight+(e.key==='ArrowDown'?1:-1))));
+    }else if(e.key==='Enter'){e.preventDefault();if(!opened)open();else if(highlight>=0)choose(highlight)}
+    else if(e.key==='Escape'&&opened){e.preventDefault();close()}
+    else if(e.key==='Tab')close();
+  });
+  wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))close()});
+  select.addEventListener('change',sync);
+  combos.set(id,{sync,close,wrap});
+  sync();
+}
+function syncCombos(){for(const combo of combos.values())combo.sync()}
+document.addEventListener('pointerdown',e=>{for(const combo of combos.values())if(!combo.wrap.contains(e.target))combo.close()});
+
 function refreshFilters(){
   const category=$('category').value, select=$('province'), field=$('provinceField'), hidden=hideProvince(category), choices=provinceOptions(category), previous=select.value;
   field.classList.toggle('hidden',hidden);$('toolbar').classList.toggle('province-hidden',hidden);select.disabled=hidden;
@@ -165,7 +280,8 @@ function refreshFilters(){
   districtField.classList.toggle('hidden',!showDistrict);$('toolbar').classList.toggle('district-visible',showDistrict);district.disabled=!showDistrict;
   district.replaceChildren(new Option('सबै जिल्ला',''),...choicesD.map(d=>new Option(d,d)));district.value=choicesD.includes(previousD)?previousD:'';
   const agency=$('agency'), old=agency.value, options=agencyOptions(data,category,select.value,district.value);
-  agency.replaceChildren(new Option('सबै संस्था',''),...options.map(o=>new Option(o.label,o.value)));agency.value=options.some(o=>o.value===old)?old:'';
+  agency.replaceChildren(new Option('सबै संस्था',''),...options.map(o=>{const option=new Option(o.label,o.value);option.dataset.search=o.search||'';return option}));agency.value=options.some(o=>o.value===old)?old:'';
+  syncCombos();
 }
 let data={notices:[],sources:[]}, view='notices', page=1, saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('vn-saved')||'[]'))}catch{}
 const dateText=s=>{if(!s)return 'उपलब्ध छैन';try{return new Intl.DateTimeFormat('ne-NP',{dateStyle:'medium',timeZone:'Asia/Kathmandu'}).format(new Date(s))}catch{return s}};
@@ -185,7 +301,8 @@ function changePage(delta){
 }
 const states={ok:'सफल',error:'जाँच असफल',blocked:'पहुँच रोकिएको',pending:'जाँच हुन बाँकी'};
 function renderSources(){let q=normalize($('sourceQuery').value),sources=(data.sources||[]).filter(s=>normalize([s.name,s.province,s.category,s.sourceCategory,s.district,s.url].join(' ')).includes(q));$('sourceSummary').textContent=sources.length.toLocaleString('ne-NP')+' स्रोत · '+(data.directory_status||'स्थानीय तह सूची पहिलो स्वचालित जाँचमा संकलन हुनेछ');let rows=$('sourceRows');rows.replaceChildren();for(const s of sources){let r=el('tr'),name=el('td');name.append(link(s.name,s.url));let status=el('td',states[s.status]||'जाँच हुन बाँकी');if(s.error)status.title=s.error;r.append(name,el('td',s.category),el('td',s.province||'राष्ट्रिय'),el('td',timeText(s.last_checked)),status);rows.append(r)}}
-function switchView(v){view=v;page=1;document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('noticeView').classList.toggle('hidden',v==='sources');$('toolbar').classList.toggle('hidden',v==='sources');$('sourceView').classList.toggle('hidden',v!=='sources');if(v==='sources')renderSources();else render()}
+function switchView(v){for(const combo of combos.values())combo.close();view=v;page=1;document.querySelectorAll('.navlinks button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));$('noticeView').classList.toggle('hidden',v==='sources');$('toolbar').classList.toggle('hidden',v==='sources');$('sourceView').classList.toggle('hidden',v!=='sources');if(v==='sources')renderSources();else render()}
+['category','province','district','agency'].forEach(enhanceSelect);
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));['query','category','province','district','agency','sort'].forEach(id=>$(id).addEventListener(id==='query'?'input':'change',()=>{if(['category','province','district'].includes(id))refreshFilters();page=1;render()}));$('reset').onclick=()=>{['query','category','province','district','agency'].forEach(x=>$(x).value='');refreshFilters();page=1;render()};$('sourceQuery').oninput=renderSources;
 $('prevPage').onclick=()=>{if(!$('prevPage').disabled)changePage(-1)};$('nextPage').onclick=()=>{if(!$('nextPage').disabled)changePage(1)};
 fetch('./notices.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('data '+r.status);return r.json()}).then(d=>{data=normalizeData(d);stats();refreshFilters();if(view==='sources')renderSources();else render()}).catch(()=>{$('resultCount').textContent='सूचना लोड गर्न सकिएन।';$('noticeList').append(el('div','डाटा उपलब्ध छैन। कृपया केही समयपछि पृष्ठ पुनः लोड गर्नुहोस्।','empty'))});
